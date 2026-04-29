@@ -2,67 +2,67 @@
 
 // 歌手数据
 export const artists = [
-  { id: 1, name: "周杰伦", avatar: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", briefDesc: "华语流行音乐天王", albumSize: 15, mvSize: 50 },
-  { id: 2, name: "林俊杰", avatar: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", briefDesc: "新加坡华语流行歌手", albumSize: 14, mvSize: 40 },
-  { id: 3, name: "薛之谦", avatar: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", briefDesc: "华语流行歌手、音乐制作人", albumSize: 12, mvSize: 35 },
-  { id: 4, name: "陈奕迅", avatar: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg", briefDesc: "香港流行音乐歌手", albumSize: 20, mvSize: 60 },
-  { id: 5, name: "邓紫棋", avatar: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg", briefDesc: "香港创作型女歌手", albumSize: 8, mvSize: 30 },
-  { id: 6, name: "薛之谦", avatar: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", briefDesc: "华语流行歌手", albumSize: 12, mvSize: 35 },
-  { id: 7, name: "华晨宇", avatar: "https://p1.music.126.net/6y8y6X6y8y6Xy8X6y8y6A==/109951164866368835.jpg", briefDesc: "华语流行男歌手", albumSize: 6, mvSize: 25 },
-  { id: 8, name: "毛不易", avatar: "https://p1.music.126.net/8y6Xy8X6y8y6X6y8y6X6A==/109951165201065668.jpg", briefDesc: "中国内地流行乐男歌手", albumSize: 5, mvSize: 20 },
-  { id: 9, name: "周深", avatar: "https://p1.music.126.net/6y8y6X6y8y6Xy8X6y8y6A==/109951164866368835.jpg", briefDesc: "中国内地男歌手", albumSize: 4, mvSize: 18 },
-  { id: 10, name: "张艺兴", avatar: "https://p1.music.126.net/8y6Xy8X6y8y6X6y8y6X6A==/109951165201065668.jpg", briefDesc: "中国内地流行乐男歌手", albumSize: 7, mvSize: 30 }
+  { id: 1, name: "周杰伦", avatar: "https://picsum.photos/seed/zhoujielun/200/200", briefDesc: "华语流行音乐天王", albumSize: 15, mvSize: 50 },
+  { id: 2, name: "林俊杰", avatar: "https://picsum.photos/seed/linjunjie/200/200", briefDesc: "新加坡华语流行歌手", albumSize: 14, mvSize: 40 },
+  { id: 3, name: "薛之谦", avatar: "https://picsum.photos/seed/xuezhiqian/200/200", briefDesc: "华语流行歌手、音乐制作人", albumSize: 12, mvSize: 35 },
+  { id: 4, name: "陈奕迅", avatar: "https://picsum.photos/seed/chenyixun/200/200", briefDesc: "香港流行音乐歌手", albumSize: 20, mvSize: 60 },
+  { id: 5, name: "邓紫棋", avatar: "https://picsum.photos/seed/dengziqi/200/200", briefDesc: "香港创作型女歌手", albumSize: 8, mvSize: 30 },
+  { id: 6, name: "薛之谦", avatar: "https://picsum.photos/seed/xuezhiqian2/200/200", briefDesc: "华语流行歌手", albumSize: 12, mvSize: 35 },
+  { id: 7, name: "华晨宇", avatar: "https://picsum.photos/seed/huachenyu/200/200", briefDesc: "华语流行男歌手", albumSize: 6, mvSize: 25 },
+  { id: 8, name: "毛不易", avatar: "https://picsum.photos/seed/maobuyi/200/200", briefDesc: "中国内地流行乐男歌手", albumSize: 5, mvSize: 20 },
+  { id: 9, name: "周深", avatar: "https://picsum.photos/seed/zhoushen/200/200", briefDesc: "中国内地男歌手", albumSize: 4, mvSize: 18 },
+  { id: 10, name: "张艺兴", avatar: "https://picsum.photos/seed/zhangyixing/200/200", briefDesc: "中国内地流行乐男歌手", albumSize: 7, mvSize: 30 }
 ];
 
 // 歌曲数据
 export const songs = [
-  { id: 1, name: "晴天", artists: [{ id: 1, name: "周杰伦" }], album: { id: 1, name: "叶惠美", picUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg" }, duration: "04:29", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 2, name: "七里香", artists: [{ id: 1, name: "周杰伦" }], album: { id: 2, name: "七里香", picUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg" }, duration: "04:59", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 3, name: "江南", artists: [{ id: 2, name: "林俊杰" }], album: { id: 3, name: "第二天堂", picUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg" }, duration: "04:06", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 4, name: "演员", artists: [{ id: 3, name: "薛之谦" }], album: { id: 4, name: "绅士", picUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg" }, duration: "04:21", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 5, name: "十年", artists: [{ id: 4, name: "陈奕迅" }], album: { id: 5, name: "黑白灰", picUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg" }, duration: "03:25", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 6, name: "光年之外", artists: [{ id: 5, name: "邓紫棋" }], album: { id: 6, name: "光年之外", picUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg" }, duration: "03:55", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 7, name: "消愁", artists: [{ id: 8, name: "毛不易" }], album: { id: 7, name: "平凡的一天", picUrl: "https://p1.music.126.net/6y8y6X6y8y6Xy8X6y8y6A==/109951164866368835.jpg" }, duration: "04:35", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 8, name: "大鱼", artists: [{ id: 9, name: "周深" }], album: { id: 8, name: "大鱼", picUrl: "https://p1.music.126.net/8y6Xy8X6y8y6X6y8y6X6A==/109951165201065668.jpg" }, duration: "05:14", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 9, name: "烟火里的尘埃", artists: [{ id: 7, name: "华晨宇" }], album: { id: 9, name: "卡西莫多的礼物", picUrl: "https://p1.music.126.net/6y8y6X6y8y6Xy8X6y8y6A==/109951164866368835.jpg" }, duration: "04:15", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 10, name: "像我这样的人", artists: [{ id: 8, name: "毛不易" }], album: { id: 10, name: "平凡的一天", picUrl: "https://p1.music.126.net/8y6Xy8X6y8y6X6y8y6X6A==/109951165201065668.jpg" }, duration: "03:50", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 11, name: "告白气球", artists: [{ id: 1, name: "周杰伦" }], album: { id: 11, name: "周杰伦的床边故事", picUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg" }, duration: "03:36", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 12, name: "可惜没如果", artists: [{ id: 2, name: "林俊杰" }], album: { id: 12, name: "新地球", picUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg" }, duration: "05:12", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
+  { id: 1, name: "晴天", artists: [{ id: 1, name: "周杰伦" }], album: { id: 1, name: "叶惠美", picUrl: "https://picsum.photos/seed/qingtian/300/300" }, duration: "04:29", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 2, name: "七里香", artists: [{ id: 1, name: "周杰伦" }], album: { id: 2, name: "七里香", picUrl: "https://picsum.photos/seed/qilixiang/300/300" }, duration: "04:59", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 3, name: "江南", artists: [{ id: 2, name: "林俊杰" }], album: { id: 3, name: "第二天堂", picUrl: "https://picsum.photos/seed/jiangnan/300/300" }, duration: "04:06", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 4, name: "演员", artists: [{ id: 3, name: "薛之谦" }], album: { id: 4, name: "绅士", picUrl: "https://picsum.photos/seed/yanyuan/300/300" }, duration: "04:21", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 5, name: "十年", artists: [{ id: 4, name: "陈奕迅" }], album: { id: 5, name: "黑白灰", picUrl: "https://picsum.photos/seed/shinian/300/300" }, duration: "03:25", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 6, name: "光年之外", artists: [{ id: 5, name: "邓紫棋" }], album: { id: 6, name: "光年之外", picUrl: "https://picsum.photos/seed/guangnianzhiwai/300/300" }, duration: "03:55", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 7, name: "消愁", artists: [{ id: 8, name: "毛不易" }], album: { id: 7, name: "平凡的一天", picUrl: "https://picsum.photos/seed/xiaochou/300/300" }, duration: "04:35", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 8, name: "大鱼", artists: [{ id: 9, name: "周深" }], album: { id: 8, name: "大鱼", picUrl: "https://picsum.photos/seed/dayu/300/300" }, duration: "05:14", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 9, name: "烟火里的尘埃", artists: [{ id: 7, name: "华晨宇" }], album: { id: 9, name: "卡西莫多的礼物", picUrl: "https://picsum.photos/seed/yanhuolidechenai/300/300" }, duration: "04:15", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 10, name: "像我这样的人", artists: [{ id: 8, name: "毛不易" }], album: { id: 10, name: "平凡的一天", picUrl: "https://picsum.photos/seed/xiangwozheyangderen/300/300" }, duration: "03:50", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 11, name: "告白气球", artists: [{ id: 1, name: "周杰伦" }], album: { id: 11, name: "周杰伦的床边故事", picUrl: "https://picsum.photos/seed/gaobaiqiqiu/300/300" }, duration: "03:36", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 12, name: "可惜没如果", artists: [{ id: 2, name: "林俊杰" }], album: { id: 12, name: "新地球", picUrl: "https://picsum.photos/seed/keximeiruguo/300/300" }, duration: "05:12", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
 ];
 
 // 歌单数据
 export const playlists = [
-  { id: 1, name: "经典华语老歌回忆", coverImgUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", playCount: 12580000, description: "精选华语乐坛经典老歌，每一首都是回忆", tag: "华语", creator: { nickname: "音乐达人", avatarUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg" }, createTime: "2024-01-15", trackCount: 50 },
-  { id: 2, name: "治愈系轻音乐合集", coverImgUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", playCount: 8920000, description: "适合工作学习时聆听的轻音乐", tag: "轻音乐", creator: { nickname: "治愈系", avatarUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg" }, createTime: "2024-02-20", trackCount: 45 },
-  { id: 3, name: "运动健身必备歌单", coverImgUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", playCount: 15680000, description: "节奏感超强的运动音乐，让健身更有动力", tag: "电子", creator: { nickname: "健身达人", avatarUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg" }, createTime: "2024-03-10", trackCount: 60 },
-  { id: 4, name: "深夜失眠必备助眠曲", coverImgUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg", playCount: 6750000, description: "轻柔舒缓的音乐，帮助你快速入眠", tag: "轻音乐", creator: { nickname: "助眠专家", avatarUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg" }, createTime: "2024-01-25", trackCount: 35 },
-  { id: 5, name: "华语流行新歌速递", coverImgUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg", playCount: 23450000, description: "最新华语流行歌曲，第一时间掌握乐坛动态", tag: "流行", creator: { nickname: "新歌速递", avatarUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg" }, createTime: "2024-04-01", trackCount: 100 },
-  { id: 6, name: "欧美流行金曲精选", coverImgUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", playCount: 18900000, description: "Billboard热门歌曲，欧美流行音乐精选", tag: "欧美", creator: { nickname: "欧美音乐", avatarUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg" }, createTime: "2024-02-15", trackCount: 80 },
-  { id: 7, name: "民谣小清新精选", coverImgUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", playCount: 9870000, description: "清新自然的民谣音乐，带你感受诗和远方", tag: "民谣", creator: { nickname: "民谣爱好者", avatarUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg" }, createTime: "2024-03-05", trackCount: 55 },
-  { id: 8, name: "摇滚不死经典合集", coverImgUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", playCount: 7650000, description: "摇滚经典歌曲，感受音乐的力量与激情", tag: "摇滚", creator: { nickname: "摇滚青年", avatarUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg" }, createTime: "2024-01-20", trackCount: 70 },
-  { id: 9, name: "ACG动漫音乐精选", coverImgUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg", playCount: 11230000, description: "经典动漫主题曲，二次元音乐爱好者必备", tag: "ACG", creator: { nickname: "二次元", avatarUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg" }, createTime: "2024-03-15", trackCount: 65 },
-  { id: 10, name: "怀旧金曲时光机", coverImgUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg", playCount: 14560000, description: "80、90年代经典歌曲，带你回到过去", tag: "怀旧", creator: { nickname: "怀旧时光机", avatarUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg" }, createTime: "2024-02-28", trackCount: 90 }
+  { id: 1, name: "经典华语老歌回忆", coverImgUrl: "https://picsum.photos/seed/playlist1/400/400", playCount: 12580000, description: "精选华语乐坛经典老歌，每一首都是回忆", tag: "华语", creator: { nickname: "音乐达人", avatarUrl: "https://picsum.photos/seed/creator1/200/200" }, createTime: "2024-01-15", trackCount: 50 },
+  { id: 2, name: "治愈系轻音乐合集", coverImgUrl: "https://picsum.photos/seed/playlist2/400/400", playCount: 8920000, description: "适合工作学习时聆听的轻音乐", tag: "轻音乐", creator: { nickname: "治愈系", avatarUrl: "https://picsum.photos/seed/creator2/200/200" }, createTime: "2024-02-20", trackCount: 45 },
+  { id: 3, name: "运动健身必备歌单", coverImgUrl: "https://picsum.photos/seed/playlist3/400/400", playCount: 15680000, description: "节奏感超强的运动音乐，让健身更有动力", tag: "电子", creator: { nickname: "健身达人", avatarUrl: "https://picsum.photos/seed/creator3/200/200" }, createTime: "2024-03-10", trackCount: 60 },
+  { id: 4, name: "深夜失眠必备助眠曲", coverImgUrl: "https://picsum.photos/seed/playlist4/400/400", playCount: 6750000, description: "轻柔舒缓的音乐，帮助你快速入眠", tag: "轻音乐", creator: { nickname: "助眠专家", avatarUrl: "https://picsum.photos/seed/creator4/200/200" }, createTime: "2024-01-25", trackCount: 35 },
+  { id: 5, name: "华语流行新歌速递", coverImgUrl: "https://picsum.photos/seed/playlist5/400/400", playCount: 23450000, description: "最新华语流行歌曲，第一时间掌握乐坛动态", tag: "流行", creator: { nickname: "新歌速递", avatarUrl: "https://picsum.photos/seed/creator5/200/200" }, createTime: "2024-04-01", trackCount: 100 },
+  { id: 6, name: "欧美流行金曲精选", coverImgUrl: "https://picsum.photos/seed/playlist6/400/400", playCount: 18900000, description: "Billboard热门歌曲，欧美流行音乐精选", tag: "欧美", creator: { nickname: "欧美音乐", avatarUrl: "https://picsum.photos/seed/creator6/200/200" }, createTime: "2024-02-15", trackCount: 80 },
+  { id: 7, name: "民谣小清新精选", coverImgUrl: "https://picsum.photos/seed/playlist7/400/400", playCount: 9870000, description: "清新自然的民谣音乐，带你感受诗和远方", tag: "民谣", creator: { nickname: "民谣爱好者", avatarUrl: "https://picsum.photos/seed/creator7/200/200" }, createTime: "2024-03-05", trackCount: 55 },
+  { id: 8, name: "摇滚不死经典合集", coverImgUrl: "https://picsum.photos/seed/playlist8/400/400", playCount: 7650000, description: "摇滚经典歌曲，感受音乐的力量与激情", tag: "摇滚", creator: { nickname: "摇滚青年", avatarUrl: "https://picsum.photos/seed/creator8/200/200" }, createTime: "2024-01-20", trackCount: 70 },
+  { id: 9, name: "ACG动漫音乐精选", coverImgUrl: "https://picsum.photos/seed/playlist9/400/400", playCount: 11230000, description: "经典动漫主题曲，二次元音乐爱好者必备", tag: "ACG", creator: { nickname: "二次元", avatarUrl: "https://picsum.photos/seed/creator9/200/200" }, createTime: "2024-03-15", trackCount: 65 },
+  { id: 10, name: "怀旧金曲时光机", coverImgUrl: "https://picsum.photos/seed/playlist10/400/400", playCount: 14560000, description: "80、90年代经典歌曲，带你回到过去", tag: "怀旧", creator: { nickname: "怀旧时光机", avatarUrl: "https://picsum.photos/seed/creator10/200/200" }, createTime: "2024-02-28", trackCount: 90 }
 ];
 
 // MV数据
 export const mvs = [
-  { id: 1, name: "晴天", artistName: "周杰伦", cover: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", playCount: 5680000, area: "港台", type: "官方版", duration: "04:29" },
-  { id: 2, name: "江南", artistName: "林俊杰", cover: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", playCount: 3450000, area: "港台", type: "官方版", duration: "04:06" },
-  { id: 3, name: "演员", artistName: "薛之谦", cover: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", playCount: 8920000, area: "内地", type: "官方版", duration: "04:21" },
-  { id: 4, name: "光年之外", artistName: "邓紫棋", cover: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg", playCount: 6780000, area: "港台", type: "现场版", duration: "03:55" },
-  { id: 5, name: "消愁", artistName: "毛不易", cover: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg", playCount: 4560000, area: "内地", type: "官方版", duration: "04:35" },
-  { id: 6, name: "大鱼", artistName: "周深", cover: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", playCount: 7890000, area: "内地", type: "原声", duration: "05:14" },
-  { id: 7, name: "告白气球", artistName: "周杰伦", cover: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", playCount: 9230000, area: "港台", type: "官方版", duration: "03:36" },
-  { id: 8, name: "可惜没如果", artistName: "林俊杰", cover: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", playCount: 5670000, area: "港台", type: "官方版", duration: "05:12" }
+  { id: 1, name: "晴天", artistName: "周杰伦", cover: "https://picsum.photos/seed/mv1/600/400", playCount: 5680000, area: "港台", type: "官方版", duration: "04:29" },
+  { id: 2, name: "江南", artistName: "林俊杰", cover: "https://picsum.photos/seed/mv2/600/400", playCount: 3450000, area: "港台", type: "官方版", duration: "04:06" },
+  { id: 3, name: "演员", artistName: "薛之谦", cover: "https://picsum.photos/seed/mv3/600/400", playCount: 8920000, area: "内地", type: "官方版", duration: "04:21" },
+  { id: 4, name: "光年之外", artistName: "邓紫棋", cover: "https://picsum.photos/seed/mv4/600/400", playCount: 6780000, area: "港台", type: "现场版", duration: "03:55" },
+  { id: 5, name: "消愁", artistName: "毛不易", cover: "https://picsum.photos/seed/mv5/600/400", playCount: 4560000, area: "内地", type: "官方版", duration: "04:35" },
+  { id: 6, name: "大鱼", artistName: "周深", cover: "https://picsum.photos/seed/mv6/600/400", playCount: 7890000, area: "内地", type: "原声", duration: "05:14" },
+  { id: 7, name: "告白气球", artistName: "周杰伦", cover: "https://picsum.photos/seed/mv7/600/400", playCount: 9230000, area: "港台", type: "官方版", duration: "03:36" },
+  { id: 8, name: "可惜没如果", artistName: "林俊杰", cover: "https://picsum.photos/seed/mv8/600/400", playCount: 5670000, area: "港台", type: "官方版", duration: "05:12" }
 ];
 
 // 轮播图数据
 export const banners = [
-  { id: 1, imageUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg", title: "周杰伦新专辑发布" },
-  { id: 2, imageUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg", title: "林俊杰演唱会门票开售" },
-  { id: 3, imageUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg", title: "年度音乐盛典即将举行" },
-  { id: 4, imageUrl: "https://p1.music.126.net/KKd1J1y6Xy8X6y8y6X6yA==/109951164866368835.jpg", title: "新歌速递：本周热门歌曲推荐" },
-  { id: 5, imageUrl: "https://p1.music.126.net/8y6X6y8y6Xy8X6y8y6X6A==/109951165201065668.jpg", title: "经典老歌回顾专题" }
+  { id: 1, imageUrl: "https://picsum.photos/seed/banner1/1200/400", title: "周杰伦新专辑发布" },
+  { id: 2, imageUrl: "https://picsum.photos/seed/banner2/1200/400", title: "林俊杰演唱会门票开售" },
+  { id: 3, imageUrl: "https://picsum.photos/seed/banner3/1200/400", title: "年度音乐盛典即将举行" },
+  { id: 4, imageUrl: "https://picsum.photos/seed/banner4/1200/400", title: "新歌速递：本周热门歌曲推荐" },
+  { id: 5, imageUrl: "https://picsum.photos/seed/banner5/1200/400", title: "经典老歌回顾专题" }
 ];
 
 // 热榜数据
@@ -261,19 +261,19 @@ const mockService = {
               brs: { 1080: "http://v1.music.126.net/test.mp4" },
               comments: [
                 { 
-                  user: { nickname: "音乐爱好者", avatarUrl: "https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg" },
+                  user: { nickname: "音乐爱好者", avatarUrl: "https://picsum.photos/seed/user1/200/200" },
                   content: "太好听了！",
                   time: "2024-04-15 12:30"
                 },
                 { 
-                  user: { nickname: "听歌达人", avatarUrl: "https://p1.music.126.net/e8rQTQ0X6aH9fK0eIc4XqQ==/109951164866368835.jpg" },
+                  user: { nickname: "听歌达人", avatarUrl: "https://picsum.photos/seed/user2/200/200" },
                   content: "经典之作，百听不厌",
                   time: "2024-04-14 20:15"
                 }
               ],
               hotComments: [
                 { 
-                  user: { nickname: "资深乐迷", avatarUrl: "https://p1.music.126.net/00Q6416vN4K8X6y8y6X6yA==/109951165201065668.jpg" },
+                  user: { nickname: "资深乐迷", avatarUrl: "https://picsum.photos/seed/user3/200/200" },
                   content: "这是我最喜欢的一首歌",
                   time: "2024-04-13 18:45",
                   likedCount: 1256

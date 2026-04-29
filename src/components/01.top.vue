@@ -2,7 +2,7 @@
   <div class="top-container">
     <div class="left-box">
       <div class="logo-wrap">
-        <img src="@/assets/logo.png" alt="酷狗音乐" class="logo" />
+        <img src="https://picsum.photos/seed/kugou-logo/100/100" alt="酷狗音乐" class="logo" />
         <span class="site-name">酷狗音乐</span>
       </div>
     </div>
@@ -202,6 +202,8 @@ export default {
 }
 
 .site-name {
+  position: static !important;
+  margin-left: 0 !important;
   font-size: 20px;
   font-weight: 600;
   color: #ffffff;
