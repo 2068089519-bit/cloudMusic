@@ -37,7 +37,7 @@
             <span @click="play(item.id)" class="iconfont icon-play"></span>
           </div>
           <div class="song-wrap">
-            <div class="song-name">{{item.name}}}</div>
+            <div class="song-name">{{item.name}}</div>
             <div class="singer">{{item.song.artists[0].name}}</div>
           </div>
         </div>
