@@ -14,8 +14,8 @@ export const artists = [
   { id: 10, name: "张艺兴", avatar: "https://picsum.photos/seed/zhangyixing/200/200", briefDesc: "中国内地流行乐男歌手", albumSize: 7, mvSize: 30 }
 ];
 
-// 歌曲数据
-export const songs = [
+// 歌曲数据 - 按分类整理
+export const chineseSongs = [
   { id: 1, name: "晴天", artists: [{ id: 1, name: "周杰伦" }], album: { id: 1, name: "叶惠美", picUrl: "https://picsum.photos/seed/qingtian/300/300" }, duration: "04:29", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
   { id: 2, name: "七里香", artists: [{ id: 1, name: "周杰伦" }], album: { id: 2, name: "七里香", picUrl: "https://picsum.photos/seed/qilixiang/300/300" }, duration: "04:59", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
   { id: 3, name: "江南", artists: [{ id: 2, name: "林俊杰" }], album: { id: 3, name: "第二天堂", picUrl: "https://picsum.photos/seed/jiangnan/300/300" }, duration: "04:06", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
@@ -27,8 +27,54 @@ export const songs = [
   { id: 9, name: "烟火里的尘埃", artists: [{ id: 7, name: "华晨宇" }], album: { id: 9, name: "卡西莫多的礼物", picUrl: "https://picsum.photos/seed/yanhuolidechenai/300/300" }, duration: "04:15", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
   { id: 10, name: "像我这样的人", artists: [{ id: 8, name: "毛不易" }], album: { id: 10, name: "平凡的一天", picUrl: "https://picsum.photos/seed/xiangwozheyangderen/300/300" }, duration: "03:50", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
   { id: 11, name: "告白气球", artists: [{ id: 1, name: "周杰伦" }], album: { id: 11, name: "周杰伦的床边故事", picUrl: "https://picsum.photos/seed/gaobaiqiqiu/300/300" }, duration: "03:36", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
-  { id: 12, name: "可惜没如果", artists: [{ id: 2, name: "林俊杰" }], album: { id: 12, name: "新地球", picUrl: "https://picsum.photos/seed/keximeiruguo/300/300" }, duration: "05:12", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
+  { id: 12, name: "可惜没如果", artists: [{ id: 2, name: "林俊杰" }], album: { id: 12, name: "新地球", picUrl: "https://picsum.photos/seed/keximeiruguo/300/300" }, duration: "05:12", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 13, name: "起风了", artists: [{ id: 10, name: "买辣椒也用券" }], album: { id: 13, name: "起风了", picUrl: "https://picsum.photos/seed/qifengle/300/300" }, duration: "05:22", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 14, name: "芒种", artists: [{ id: 11, name: "音阙诗听" }], album: { id: 14, name: "芒种", picUrl: "https://picsum.photos/seed/mangzhong/300/300" }, duration: "03:36", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 15, name: "下山", artists: [{ id: 12, name: "要不要买菜" }], album: { id: 15, name: "下山", picUrl: "https://picsum.photos/seed/xiaoshan/300/300" }, duration: "02:53", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
 ];
+
+export const westernSongs = [
+  { id: 101, name: "Shape of You", artists: [{ id: 101, name: "Ed Sheeran" }], album: { id: 101, name: "÷", picUrl: "https://picsum.photos/seed/shapeofyou/300/300" }, duration: "03:53", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 102, name: "Perfect", artists: [{ id: 101, name: "Ed Sheeran" }], album: { id: 101, name: "÷", picUrl: "https://picsum.photos/seed/perfect/300/300" }, duration: "04:23", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 103, name: "Blinding Lights", artists: [{ id: 102, name: "The Weeknd" }], album: { id: 102, name: "After Hours", picUrl: "https://picsum.photos/seed/blindinglights/300/300" }, duration: "03:20", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 104, name: "Watermelon Sugar", artists: [{ id: 103, name: "Harry Styles" }], album: { id: 103, name: "Fine Line", picUrl: "https://picsum.photos/seed/watermelonsugar/300/300" }, duration: "02:54", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 105, name: "Don't Start Now", artists: [{ id: 104, name: "Dua Lipa" }], album: { id: 104, name: "Future Nostalgia", picUrl: "https://picsum.photos/seed/dontstartnow/300/300" }, duration: "03:03", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 106, name: "Levitating", artists: [{ id: 104, name: "Dua Lipa" }], album: { id: 104, name: "Future Nostalgia", picUrl: "https://picsum.photos/seed/levitating/300/300" }, duration: "03:23", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 107, name: "Peaches", artists: [{ id: 105, name: "Justin Bieber" }], album: { id: 105, name: "Justice", picUrl: "https://picsum.photos/seed/peaches/300/300" }, duration: "03:18", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 108, name: "Stay", artists: [{ id: 105, name: "Justin Bieber" }, { id: 106, name: "The Kid LAROI" }], album: { id: 106, name: "F*CK LOVE 3", picUrl: "https://picsum.photos/seed/stay/300/300" }, duration: "02:21", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 109, name: "Bad Guy", artists: [{ id: 107, name: "Billie Eilish" }], album: { id: 107, name: "When We All Fall Asleep", picUrl: "https://picsum.photos/seed/badguy/300/300" }, duration: "03:14", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 110, name: "Therefore I Am", artists: [{ id: 107, name: "Billie Eilish" }], album: { id: 108, name: "Happier Than Ever", picUrl: "https://picsum.photos/seed/thereforeiam/300/300" }, duration: "02:54", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 111, name: "Positions", artists: [{ id: 109, name: "Ariana Grande" }], album: { id: 109, name: "Positions", picUrl: "https://picsum.photos/seed/positions/300/300" }, duration: "02:52", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 112, name: "drivers license", artists: [{ id: 110, name: "Olivia Rodrigo" }], album: { id: 110, name: "SOUR", picUrl: "https://picsum.photos/seed/driverslicense/300/300" }, duration: "04:02", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
+];
+
+export const japaneseSongs = [
+  { id: 201, name: "Lemon", artists: [{ id: 201, name: "米津玄师" }], album: { id: 201, name: "Lemon", picUrl: "https://picsum.photos/seed/lemon/300/300" }, duration: "04:16", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 202, name: "红玫瑰", artists: [{ id: 202, name: "Aimer" }], album: { id: 202, name: "BEST SELECTION 'blanc'", picUrl: "https://picsum.photos/seed/aimer/300/300" }, duration: "05:30", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 203, name: "前前前世", artists: [{ id: 203, name: "RADWIMPS" }], album: { id: 203, name: "君の名は。", picUrl: "https://picsum.photos/seed/radwimps/300/300" }, duration: "04:45", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 204, name: "恋", artists: [{ id: 204, name: "星野源" }], album: { id: 204, name: "恋", picUrl: "https://picsum.photos/seed/hoshinogen/300/300" }, duration: "04:13", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 205, name: "Gurenge", artists: [{ id: 205, name: "LiSA" }], album: { id: 205, name: "Gurenge", picUrl: "https://picsum.photos/seed/gurenge/300/300" }, duration: "03:58", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 206, name: "残响散歌", artists: [{ id: 205, name: "LiSA" }], album: { id: 206, name: "残响散歌", picUrl: "https://picsum.photos/seed/zankyou/300/300" }, duration: "03:36", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 207, name: "Pretender", artists: [{ id: 206, name: "Official髭男dism" }], album: { id: 207, name: "Pretender", picUrl: "https://picsum.photos/seed/pretender/300/300" }, duration: "05:12", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 208, name: "I LOVE...", artists: [{ id: 206, name: "Official髭男dism" }], album: { id: 208, name: "I LOVE...", picUrl: "https://picsum.photos/seed/ilove/300/300" }, duration: "05:50", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 209, name: "夜に駆ける", artists: [{ id: 207, name: "YOASOBI" }], album: { id: 209, name: "夜に駆ける", picUrl: "https://picsum.photos/seed/yoasobi/300/300" }, duration: "04:18", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 210, name: "群青", artists: [{ id: 207, name: "YOASOBI" }], album: { id: 210, name: "群青", picUrl: "https://picsum.photos/seed/gunjou/300/300" }, duration: "04:08", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
+];
+
+export const koreanSongs = [
+  { id: 301, name: "Dynamite", artists: [{ id: 301, name: "BTS" }], album: { id: 301, name: "BE", picUrl: "https://picsum.photos/seed/dynamite/300/300" }, duration: "03:19", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 302, name: "Butter", artists: [{ id: 301, name: "BTS" }], album: { id: 302, name: "Butter", picUrl: "https://picsum.photos/seed/butter/300/300" }, duration: "02:44", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 303, name: "How You Like That", artists: [{ id: 302, name: "BLACKPINK" }], album: { id: 303, name: "THE ALBUM", picUrl: "https://picsum.photos/seed/howyoulikethat/300/300" }, duration: "03:01", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 304, name: "Ice Cream", artists: [{ id: 302, name: "BLACKPINK" }, { id: 303, name: "Selena Gomez" }], album: { id: 303, name: "THE ALBUM", picUrl: "https://picsum.photos/seed/icecream/300/300" }, duration: "02:55", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 305, name: "Psycho", artists: [{ id: 304, name: "Red Velvet" }], album: { id: 304, name: "The ReVe Festival", picUrl: "https://picsum.photos/seed/psycho/300/300" }, duration: "03:30", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 306, name: "Next Level", artists: [{ id: 305, name: "aespa" }], album: { id: 305, name: "Next Level", picUrl: "https://picsum.photos/seed/nextlevel/300/300" }, duration: "03:41", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 307, name: "Savage Love", artists: [{ id: 306, name: "Jawsh 685" }, { id: 301, name: "BTS" }], album: { id: 306, name: "Savage Love", picUrl: "https://picsum.photos/seed/savagelove/300/300" }, duration: "03:04", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 308, name: "What Type of X", artists: [{ id: 307, name: "Jessi" }], album: { id: 307, name: "What Type of X", picUrl: "https://picsum.photos/seed/jessi/300/300" }, duration: "03:13", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 309, name: "On the Ground", artists: [{ id: 308, name: "ROSÉ" }], album: { id: 308, name: "-R-", picUrl: "https://picsum.photos/seed/rose/300/300" }, duration: "02:48", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" },
+  { id: 310, name: "Dun Dun Dance", artists: [{ id: 309, name: "OH MY GIRL" }], album: { id: 309, name: "Dear OHMYGIRL", picUrl: "https://picsum.photos/seed/dundundance/300/300" }, duration: "03:40", url: "http://m7.music.126.net/20200303182550/8aa5971b1630d1527a922ccd2b97f392/ymusic/035d/0109/520e/478f86cc9f6c6539f7c8ed3e06c1bf8e.mp3" }
+];
+
+export const songs = [...chineseSongs, ...westernSongs, ...japaneseSongs, ...koreanSongs];
 
 // 歌单数据
 export const playlists = [
@@ -377,6 +423,35 @@ const mockService = {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({ hotArtists });
+      }, 300);
+    });
+  },
+
+  // 按分类获取歌曲
+  getSongsByTag(tag) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let result = [];
+        switch(tag) {
+          case '0':
+            result = songs;
+            break;
+          case '7':
+            result = chineseSongs;
+            break;
+          case '96':
+            result = westernSongs;
+            break;
+          case '8':
+            result = japaneseSongs;
+            break;
+          case '16':
+            result = koreanSongs;
+            break;
+          default:
+            result = songs;
+        }
+        resolve({ songs: result });
       }, 300);
     });
   }
