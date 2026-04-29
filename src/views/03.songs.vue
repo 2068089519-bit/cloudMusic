@@ -46,78 +46,179 @@
 </template>
 
 <script>
-import axios from 'axios'
+import mockService from '@/services/mockData.js';
+
 export default {
   name: 'songs',
   data() {
     return {
-      list:[],
-      tag:'96'
+      list: [],
+      tag: '0'
     };
   },
-  //侦听器
-  watch:{
-    tag(){
-      console.log(this.tag)
-      this.songList();
+  watch: {
+    async tag() {
+      console.log(this.tag);
+      await this.loadSongs();
     }
   },
-  created(){
-    //最新音乐数据
-    this.songList();
+  async created() {
+    await this.loadSongs();
   },
-  methods:{
-    //获取最新音乐数据
-        songList(){
-          axios({
-            url: 'https://autumnfish.cn/top/song',
-            method: 'get',
-            params:{
-              type:this.tag
-            }
-          }).then(res => {
-            console.log(res);
-            this.list=res.data.data;
-            //处理时长
-            //假定  350750  毫秒
-            //秒    350750/1000  350秒
-            //分    350/60 
-            //秒    350 % 60   %取余 例如 60%7=4  7*8=56 余数为4
-            for(let i=0;i<this.list.length;i++){
-              let duration = this.list[i].duration;  
-              let min = parseInt(duration/1000/60);
-              if(min<10){
-                min='0'+min
-              }
-              let sec = parseInt(duration/1000%60)
-              if(sec<10){
-                sec='0'+sec
-              }
-              //console.log(min+" "+sec)
-              this.list[i].duration=`${min}:${sec}`
-            }
-          })
-       },
-       //播放歌曲
-       play(id){
-           axios({
-          url: 'https://autumnfish.cn/song/url',
-          method: 'get',
-          params: {
-            id // id:id
-          }
-        }).then(res => {
-          // console.log(res)
-          let url = res.data.data[0].url
-          // console.log(this.$parent.musicUrl)
-          // 设置给父组件的 播放地址
-          this.$parent.musicUrl = url
-        })
-       }
+  methods: {
+    async loadSongs() {
+      try {
+        const res = await mockService.getSongDetail([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+        this.list = res.songs;
+        this.formatDuration();
+      } catch (error) {
+        console.error('加载歌曲数据失败:', error);
+      }
+    },
+    formatDuration() {
+      for (let i = 0; i < this.list.length; i++) {
+        if (!this.list[i].duration) {
+          this.list[i].duration = '03:30';
+        }
+      }
+    },
+    async play(id) {
+      try {
+        const res = await mockService.getSongUrl(id);
+        let url = res.data[0].url;
+        if (url) {
+          this.$parent.musicUrl = url;
+        }
+      } catch (error) {
+        console.error('获取播放地址失败:', error);
+      }
+    }
   }
 }
 </script>
 
-<style >
+<style scoped>
+.songs-container .tab-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  gap: 8px;
+}
 
+.songs-container .tab-bar .item {
+  font-size: 14px;
+  color: #666;
+  margin-right: 0;
+  cursor: pointer;
+  padding: 8px 20px;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.songs-container .tab-bar .item:hover {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.songs-container .tab-bar .item.active {
+  color: #2c7be5;
+  background-color: #e8f4ff;
+}
+
+.songs-container .el-table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.songs-container .el-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.songs-container .el-table th > .cell {
+  font-size: 14px;
+}
+
+.songs-container .el-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.songs-container .el-table tr:nth-child(2n) {
+  background-color: #fafbfc;
+}
+
+.songs-container .el-table tr:hover {
+  background-color: #e8f4ff;
+}
+
+.songs-container .el-table .img-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.songs-container .el-table .img-wrap img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.songs-container .el-table .img-wrap .icon-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  color: #2c7be5;
+  font-size: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transition: all 0.3s;
+}
+
+.songs-container .el-table .img-wrap:hover .icon-play {
+  opacity: 1;
+}
+
+.songs-container .el-table .song-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.songs-container .el-table .song-wrap > span:first-child {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.songs-container .el-table .song-wrap > span:last-child {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.songs-container .el-table td:nth-child(1) .cell {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.songs-container .el-table td:nth-child(4) .cell,
+.songs-container .el-table td:nth-child(5) .cell,
+.songs-container .el-table td:nth-child(6) .cell {
+  font-size: 13px;
+  color: #666;
+}
 </style>

@@ -72,98 +72,179 @@
 </template>
 
 <script>
- // 导入 axios
-import axios from 'axios'
+import mockService from '@/services/mockData.js';
+
 export default {
   name: 'recommend',
   data() {
     return {
-      // 总条数
-      total:0,
-      // 页码
-      page:1,
-      //顶部推荐歌单
-      topList:{},
-      playList:[],
-      tag:"全部"
+      total: 0,
+      page: 1,
+      topList: {},
+      playList: [],
+      tag: "全部"
     }
   },
-  //侦听器
-  watch:{
-    tag(){
+  watch: {
+    async tag() {
       console.log(this.tag);
-        // 精品歌单
-     this.topData();
-
-    
-      //歌单列表  https://autumnfish.cn/top/playlist/
-     this.listData();
-     this.page=1;
-    
+      this.page = 1;
+      await this.loadAllData();
     }
   },
-
-  created(){
-     // 精品歌单
-     this.topData();
-
-      //歌单列表  https://autumnfish.cn/top/playlist/
-     this.listData();
-
+  async created() {
+    await this.loadAllData();
   },
   methods: {
-
-     //点击歌单详情id
-    toPlayList(id){
+    toPlayList(id) {
       this.$router.push(`/playlist?id=${id}`)
     },
-
-    //顶部数据
-    topData(){
-       axios({
-        url: 'https://autumnfish.cn/top/playlist/highquality',
-        method: 'get',
-        params:{
-          limit:1,
-          cat:this.tag
+    async loadAllData() {
+      try {
+        const [topRes, listRes] = await Promise.all([
+          mockService.getHighqualityPlaylist(this.tag, 1),
+          mockService.getTopPlaylist(this.tag, 12, (this.page - 1) * 12)
+        ]);
+        
+        if (topRes.playlists && topRes.playlists.length > 0) {
+          this.topList = topRes.playlists[0];
         }
-      }).then(res => {
-        console.log(res);
-        if(res.data.playlists.length!=0){
-          this.topList=res.data.playlists[0]
-        }
-      })
+        this.total = listRes.total;
+        this.playList = listRes.playlists;
+      } catch (error) {
+        console.error('加载歌单数据失败:', error);
+      }
     },
-    //歌单列表数据
-    listData(){
-       axios({
-        url: 'https://autumnfish.cn/top/playlist/',
-        method: 'get',
-        params:{
-          limit:10,
-          //offset:0,
-          //offset 偏移数量，用于分页  ( 页数 -1)*20
-          offset:(this.page-1)*10,
-          cat:this.tag
-        }
-      }).then(res => {
-        console.log(res);
-        this.total=res.data.total
-        this.playList=res.data.playlists
-      })
-    },
-
-
-    handleCurrentChange(val) {
+    async handleCurrentChange(val) {
       console.log(`当前页: ${val}`);
-      //保存页码
-      this.page=val;
-      this.listData();
+      this.page = val;
+      await this.loadAllData();
     }
   }
 };
 </script>
 
-<style >
+<style scoped>
+.playlists-container .tab-container .tab-bar {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
 
+.playlists-container .tab-container .tab-bar .item {
+  font-size: 14px;
+  color: #666;
+  margin-right: 0;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.playlists-container .tab-container .tab-bar .item:hover {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.playlists-container .tab-container .tab-bar .item.active {
+  color: #2c7be5;
+  background-color: #e8f4ff;
+}
+
+.playlists-container .tab-container .tab-content .items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+.playlists-container .tab-container .tab-content .items .item {
+  width: calc(16.666% - 17px);
+  min-width: 160px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 8px;
+}
+
+.playlists-container .tab-container .tab-content .items .item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.playlists-container .tab-container .tab-content .items .item .img-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.playlists-container .top-card {
+  padding: 24px;
+  height: 220px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.playlists-container .top-card .icon-wrap {
+  margin-right: 24px;
+  z-index: 1;
+}
+
+.playlists-container .top-card .icon-wrap img {
+  width: 170px;
+  height: 170px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.playlists-container .top-card .content-wrap {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.playlists-container .top-card .content-wrap .tag {
+  color: #ffd700;
+  border: 1px solid #ffd700;
+  width: 90px;
+  height: 26px;
+  text-align: center;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 26px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.playlists-container .top-card .content-wrap .title {
+  color: white;
+  padding-top: 0;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.playlists-container .top-card .content-wrap .info {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  padding-top: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.6;
+}
 </style>

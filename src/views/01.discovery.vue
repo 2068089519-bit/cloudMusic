@@ -71,7 +71,8 @@
 </template>
 
 <script>
-import axios from 'axios'
+import mockService from '@/services/mockData.js';
+
 export default {
   name: 'discovery',
   data(){
@@ -86,61 +87,38 @@ export default {
       mv:[]
     }
   },
-  created(){
-    //轮播图接口
-     axios({
-      url:'http://47.100.104.176:3000/banner',
-      method:'get'
-    }).then(res => {
-      console.log(res);
-      this.banners=res.data.banners;
-    })
-
-    //推荐歌单 https://autumnfish.cn/personalized
-     axios({
-      url:'https://autumnfish.cn/personalized',
-      method:'get',
-      params:{
-        limit:10
-      }
-    }).then(res => {
-      console.log(res);
-      this.list=res.data.result
-    })
-
-    //最新音乐  https://autumnfish.cn/personalized/newsong
-     axios({
-      url:'https://autumnfish.cn/personalized/newsong',
-      method:'get'
-    }).then(res => {
-      console.log(res);
-      this.songs=res.data.result
-    })
-    //推荐mv https://autumnfish.cn/personalized/mv
-     axios({
-      url:'https://autumnfish.cn/personalized/mv',
-      method:'get'
-    }).then(res => {
-      console.log(res);
-      this.mv=res.data.result
-    })
-    
+  async created(){
+    await this.loadData();
   },
   methods:{
+    async loadData() {
+      try {
+        const [bannersRes, playlistsRes, songsRes, mvRes] = await Promise.all([
+          mockService.getBanners(),
+          mockService.getPersonalized(12),
+          mockService.getNewSongs(),
+          mockService.getPersonalizedMV()
+        ]);
+        
+        this.banners = bannersRes.banners;
+        this.list = playlistsRes.result;
+        this.songs = songsRes.result;
+        this.mv = mvRes.result;
+      } catch (error) {
+        console.error('加载数据失败:', error);
+      }
+    },
     //播放
-    play(id){
-       axios({
-        url:'https://autumnfish.cn/song/url',
-        method:'get',
-        params:{
-          id
+    async play(id){
+      try {
+        const res = await mockService.getSongUrl(id);
+        let url = res.data[0].url;
+        if (url) {
+          this.$parent.musicUrl = url;
         }
-      }).then(res => {
-        console.log(res);
-        let url=res.data.data[0].url;
-        //设置给父组件的 播放地址
-        this.$parent.musicUrl=url
-      })
+      } catch (error) {
+        console.error('获取播放地址失败:', error);
+      }
     },
      //点击歌单详情id
     toPlayList(id){
@@ -154,6 +132,118 @@ export default {
 }
 </script>
 
-<style >
+<style scoped>
+.discovery-container .recommend .items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 20px;
+}
 
+.discovery-container .recommend .items .item {
+  width: calc(16.666% - 17px);
+  min-width: 160px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 8px;
+}
+
+.discovery-container .recommend .items .item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.discovery-container .recommend .items .item .img-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.discovery-container .news .items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  height: auto;
+  padding-left: 0;
+  gap: 10px;
+}
+
+.discovery-container .news .items .item {
+  height: 80px;
+  width: calc(25% - 8px);
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  transition: all 0.3s;
+}
+
+.discovery-container .news .items .item:hover {
+  background: #e8f4ff;
+}
+
+.discovery-container .news .items .item .img-wrap img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+}
+
+.discovery-container .mvs .items {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.discovery-container .mvs .items .item {
+  width: calc(25% - 15px);
+  min-width: 220px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.discovery-container .mvs .items .item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.discovery-container .mvs .items .item .img-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.discovery-container .title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-left: 8px;
+  color: #333;
+  border-left: 3px solid #2c7be5;
+}
+
+.discovery-container .el-carousel__container {
+  height: 280px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.discovery-container .el-carousel__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
 </style>
