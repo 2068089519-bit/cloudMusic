@@ -90,15 +90,7 @@ export default {
       this.$router.push("/result?query=" + tag);
     },
     goToDiscovery() {
-      this.$message({
-        message: '已为您推荐今日音乐',
-        type: 'success'
-      });
-      if (this.$route.path !== '/discovery') {
-        this.$router.push("/discovery").catch(err => {
-          console.log('导航已取消或重复:', err);
-        });
-      }
+      this.$router.push("/discovery");
     }
   }
 
